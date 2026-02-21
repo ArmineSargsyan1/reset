@@ -34,6 +34,10 @@ export default (targets) => {
 
     if (req.file) FileHelper.deleteFile(req.file.path);
 
+    if (req.files?.length) {
+      req.files.forEach(file => FileHelper.deleteFile(file.path));
+    }
+
     res.status(422).json({
       status: 'error',
       message: 'Validation error',

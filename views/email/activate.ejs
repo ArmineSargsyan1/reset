@@ -1,7 +1,21 @@
-<p>Hello <%= username %>,</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Activate Account</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 40px;">
+<h2>Hello <%= userName %> 👋</h2>
+<p>Thank you for registering.</p>
+<p>Please click the button below to activate your account:</p>
 
-<p>Click the link below to activate your account:</p>
-
-<a href="<%= activationLink %>">
+<a href="<%= activationLink %>"
+   style="display:inline-block;padding:12px 20px;background:#4CAF50;color:#fff;text-decoration:none;border-radius:6px;">
     Activate Account
 </a>
+
+<p style="margin-top:20px;font-size:12px;color:#888;">
+    If you did not create this account, ignore this email.
+</p>
+</body>
+</html>

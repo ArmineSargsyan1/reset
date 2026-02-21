@@ -6,8 +6,7 @@ import { v4 as uuidV4 } from 'uuid';
 
 const __dirname = import.meta.dirname;
 
-// const allowedMimeTypes = ['image/jpeg','image/jpg','image/png','image/gif','image/webp'];
-const allowedMimeTypes = ['image/jpeg','image/png','image/gif','image/webp'];
+const allowedMimeTypes = ['image/jpeg','image/jpg','image/png','image/gif','image/webp'];
 
 const fileFilter = (req, file, cb) => {
   if (allowedMimeTypes.includes(file.mimetype)) cb(null, true);

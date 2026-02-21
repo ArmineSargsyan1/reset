@@ -1,53 +1,28 @@
 import { Model, DataTypes } from 'sequelize';
-import md5 from 'md5';
+import crypto from 'crypto';
 import sequelize from '../clients/db.sequelize.mysql.js';
 
-const { USER_SECRET } = process.env;
-
-class User extends Model {
-  async comparePassword(plainPassword) {
-    return this.password === md5(md5(plainPassword) + USER_SECRET);
-  }
-}
+class User extends Model {}
 
 User.init(
   {
-    id: {
-      type: DataTypes.INTEGER,
-      primaryKey: true,
-      autoIncrement: true,
-    },
+    id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
 
-    username: {
-      type: DataTypes.STRING(100),
-      allowNull: false,
-      validate: {
-        len: [3, 100],
-      },
-    },
+    userName: { type: DataTypes.STRING(100), allowNull: false, validate: { len: [3, 100] } },
 
-    email: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-      unique: true,
-      validate: {
-        isEmail: true,
-      },
-    },
+    email: { type: DataTypes.STRING(255), allowNull: false, unique: true, validate: { isEmail: true } },
 
-    password: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-      validate: {
-        len: [6, 255],
-      },
-    },
+    password: { type: DataTypes.STRING(255), allowNull: false, validate: { len: [6, 255] } },
 
-    profilePicture: {
-      type: DataTypes.STRING(500),
-      allowNull: true,
-      defaultValue: null,
-    },
+    profilePicture: { type: DataTypes.STRING(500), allowNull: true, defaultValue: null },
+
+    isActive: { type: DataTypes.BOOLEAN, defaultValue: false },
+
+    activationToken: { type: DataTypes.STRING(255), allowNull: true, defaultValue: null },
+
+    resetToken: { type: DataTypes.STRING(255), allowNull: true },
+
+    resetTokenExp: { type: DataTypes.DATE, allowNull: true },
   },
   {
     sequelize,
@@ -55,12 +30,11 @@ User.init(
     tableName: 'users',
     timestamps: true,
     underscored: true,
-
     hooks: {
       async beforeCreate(user) {
-        user.password = md5(md5(user.password) + USER_SECRET);
+        user.activationToken = crypto.randomUUID();
+        user.isActive = false;
       },
-
     },
   }
 );

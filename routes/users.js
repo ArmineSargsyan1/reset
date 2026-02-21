@@ -27,10 +27,14 @@ router.post(
   controller.uploadProfilePicture
 );
 
+router.get('/activate', controller.activate);
+
 router.post('/forgot-password',
   validation(schema.forgotPassword),
   controller.forgotPassword);
+
 router.post('/reset-password', validation(schema.resetPassword), controller.resetPassword);
+
 
 
 router.get('/views/registration', (req, res) => res.render('registration'));
